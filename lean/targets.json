@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-035621-2933-CircularSquareSuccessorPrimesOneModuloFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e4eb4eeb6c99e5c3ed8e891f3c455a36591ca2610086e37f747fa0112db3e2f1",
+      "source": {
+        "revision": "f334ec52b4cdae3eb8814572a691691694fa8343",
+        "path": "README.md",
+        "sha256": "1d19354c826d4ab17ad3339b7264831cc282f7f0aca03c7007aa50f8e85e5cec",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page 14, Conjecture 3.15, first existence assertion, dated 16 September 2013.",
+        "prior_credit": "Sun stated the conjecture in 2013 and gave a witness for size nine in Remark 3.15."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there always exist a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $\\{0,1,\\ldots,n\\}$ such that $4(i_k^2+i_{k+1})+1$ is prime for every $k=0,\\ldots,n$, where $i_{n+1}=i_0$?",
+          "title": "Sun’s Conjecture 3.15 on circular permutations with primes congruent to one modulo four",
+          "value": "Formalizing this claim specifies the directed square and successor condition on every edge of a single cycle for each positive size parameter."
+        },
+        "zh": {
+          "statement": "是否总存在 $\\{0,1,\\ldots,n\\}$ 的一个循环排列 $(i_0,i_1,\\ldots,i_n)$，使得对每个 $k=0,\\ldots,n$，$4(i_k^2+i_{k+1})+1$ 都是素数？这里规定 $i_{n+1}=i_0$。",
+          "title": "孙智伟关于模四余一素数的循环排列猜想 3.15",
+          "value": "该形式化明确了对每个正整数规模参数，循环排列的每条有向边都必须满足当前项平方与后继项之和的条件。"
+        }
+      }
+    }
+  }
 }
