@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 时蕴含前件为假。在只有元素 0 的假设情形，回绕会产生 4·0+1 = 1，说明正性下界实质上排除了这个情形。最小有效参数是 n = 1，参数无上界。",
+      "clause": "positive-size",
+      "conclusion": "对任意 n ≥ 1，存在一个该 n 对应的排列，使其全部边满足第一支的素性条件。",
+      "definitions": "每个正整数有唯一自然数代表，故正整数域对应 {n : ℕ | 0 < n}。这里 n 是集合的最大元素和最后一个下标，集合基数为 n+1。",
+      "dependencies": "依赖自然数严格序和正整数与正自然数的对应。合格的 n 决定两个 Fin (n + 1) 的基数。",
+      "hypotheses": "唯一关于 n 的前提是 0 < n。猜想 3.14 的 n ≠ 4 属于前一条猜想，n = 4 仍在猜想 3.15 两支的量化范围内。",
+      "nonvacuity": "n = 1 可取 (0,1)，两条边所得素数均为 5。备注还给出 n = 9 的十项见证。",
+      "quantifiers": "固定 PDF 第 14 页先对每个正整数 n 全称量化。对每个给定的 n 才要求存在排列。Target 写作 ∀ n : ℕ, 0 < n →，见证可随 n 变化。",
+      "scope_and_credit": "README 第 13 行和 Target 第 4 行对应孙智伟原文开头的正整数范围。PDF 实际印为 “Let n by any positive integer.”，其中 “by” 是排印误字。双语意译正确表达了正整数范围。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "位置 0、n 与值 0、n 均纳入范围。第一支未指定端点所取的值，任意旋转得到同一组有向边的另一个编号。",
+      "clause": "permutation-witness",
+      "conclusion": "一个双射把标准循环位置赋值为题目所需的单一循环排列。循环顺序由位置的循环后继确定，e 自身可以有任意置换循环分解。",
+      "definitions": "Fin (n+1) 的自然数值恰为 0 至 n。等价 e : Fin (n+1) ≃ Fin (n+1) 是位置到取值的双射。取 i_k = (e k : ℕ) 得到纸面排列。反向将纸面排列每项读为 Fin (n+1)，由每个值恰出现一次得到等价。",
+      "dependencies": "依赖 Fin 的取值界、Equiv 的双射语义，以及用 finRotate 为位置提供有向循环顺序。",
+      "hypotheses": "输入位置和输出值均有同样的上下界。双射保证每个值恰出现一次。",
+      "nonvacuity": "备注的 i 排列依次取 (0,1,2,3,4,6,9,7,8,5)。十个位置的取值恰为从 0 到 9 的各个整数。",
+      "quantifiers": "在给定正 n 后，先存在一个 e，再对该 e 的全部 k 作检验。每个 n 可有多个合格见证，一次取出的 e 必须满足全部边。",
+      "scope_and_credit": "README 第 5 行和 Target 第 5 行对应孙智伟猜想 3.15 第一支的循环排列。备注 3.15 的第一组排列归孙智伟。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 0 的边使用首项和第二项，k = n 的边使用末项和首项。n = 1 时两条有向边都必须检查。",
+      "clause": "all-edge-indices",
+      "conclusion": "同一个排列上的每条有向边都要通过素性检查。在加上系数和常数后，每个位置给出唯一的待检素数候选。",
+      "definitions": "纸面列出 n+1 个有向平方后继和。Fin (n+1) 的每个 k 指定一个当前项，取该位置的循环后继即得到对应的边。",
+      "dependencies": "依赖已取定的 e、Fin (n+1) 的完整枚举以及每个 k 的循环后继。",
+      "hypotheses": "n 的正性给出至少两个位置。取遍 k 的范围含全部 n 条顺次边和一条末首边。边值允许重复。",
+      "nonvacuity": "在 n = 1 的排列 (0,1) 上，k = 0 和 k = 1 分别给 4(0²+1)+1 = 5 与 4(1²+0)+1 = 5，原文的逐边素数可相同。",
+      "quantifiers": "量词顺序为 ∀ n ≥ 1, ∃ e, ∀ k ∈ {0,…,n}。所有 k 共用上一步选定的 e。原文中的 p 按每条边各自取值，写作 ∀ k, ∃ p_k。",
+      "scope_and_credit": "README 第 5 行的全称边范围对应 Target 第 6 行和原文的 “all the n + 1 numbers”。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若当前值是 0，s_k 等于后继值。若后继值是 0，s_k 等于当前值的平方。相邻的两个位置不同，双射下不能同为 0，所以 s_k ≥ 1。",
+      "clause": "square-and-successor",
+      "conclusion": "这一自然数和逐边等于纸面列式的 i₀²+i₁、i₁²+i₂ 直至 iₙ²+i₀。",
+      "definitions": "设 s_k = i_k² + i_{k+1}，下标 n+1 按回绕约定读作 0。Target 对 (e k : ℕ) 取平方，再与 (e (finRotate (n + 1) k) : ℕ) 相加。平方及和在自然数中计算，避免有限类型运算截断。",
+      "dependencies": "依赖 e 的取值、finRotate 提供的后继、Fin 向 ℕ 的强制转换及自然数平方和加法。",
+      "hypotheses": "两个值都在 0 至 n 内。边是有向的，平方只作用于当前项，后继项以原值相加。",
+      "nonvacuity": "备注第一组中有 1→2，给 1²+2 = 3，对应素数 13。反向计算 2→1 得 2²+1 = 5，对应合数 21，说明平方所处方向会影响条件。",
+      "quantifiers": "对固定 n、固定 e 和任意位置 k，先从 e 取当前值和其循环后继值，然后计算待检数。",
+      "scope_and_credit": "README 第 5 行与 Target 第 7 行保留固定 PDF 上的平方排版和末首项顺序。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 k = n−1 时后继是末位 n。当 k = n 时后继为首位 0。n = 1 时依次检查 0→1 与 1→0 这两个位置方向。",
+      "clause": "wraparound-edge",
+      "conclusion": "最后一项检查 Nat.Prime (4·(iₙ²+i₀)+1)，与纸面首支列出的最后一条边一致。",
+      "definitions": "finRotate (n + 1) 在自然数下标上把 k < n 送到 k+1，把 k = n 送到 0。于是 e (finRotate (n + 1) k) 在末位取 e 0，对应 README 的 i_{n+1}=i_0。",
+      "dependencies": "依赖 finRotate 在 Fin (n+1) 上的后继和回绕语义、e 的索引及 k 的全范围。",
+      "hypotheses": "n ≥ 1 使末位与首位为两个不同位置。末项仍作平方，首项以原值相加。",
+      "nonvacuity": "备注第一组的回绕边取值为 5→0，闭合和为 25，待检数为 101。第二组的回绕边取值为 1→0，闭合和为 1，按第二支公式得素数 3。",
+      "quantifiers": "对任意允许的 n 和同一个 e，k 从 0 取到 n。回绕发生在 k = n 的全称分支内。",
+      "scope_and_credit": "README 第 5 行和 Target 第 6 至 7 行都覆盖孙智伟在第一支明确列出的 iₙ²+i₀。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s_k = 1 对应最小可能素数 5。即使在算术上代入 s_k = 0，得到的 1 也过不了 Nat.Prime。",
+      "clause": "prime-one-modulo-four",
+      "conclusion": "每条边的待检数恰为 4(i_k²+i_{k+1})+1，取值必模四余一，无须额外的同余假设。",
+      "definitions": "纸面第一支同时有 s_k = (p_k−1)/4 与 p_k ≡ 1 (mod 4)。这时除法整除，得到 p_k = 4s_k+1。反向若 Nat.Prime (4s_k+1)，取 p_k = 4s_k+1，则同余自动成立且 (p_k−1)/4 = s_k。",
+      "dependencies": "依赖正整数素性与 Nat.Prime 的对应、自然数运算、同余与整除的等价关系，以及当前边平方后继和。",
+      "hypotheses": "s_k 为自然数。纸面素数为正，取自然数代表后与 Nat.Prime 的通常素性同义。",
+      "nonvacuity": "备注第一组在 n = 9 的十条边依次给出和 (1,3,7,13,22,45,88,57,69,25) 及素数 (5,13,29,53,89,181,353,229,277,101)。逐项试除至平方根并取模四，均通过。第二组的素性使用另一符号。",
+      "quantifiers": "固定 n、一个见证 e 及每个位置 k 后，原文要求存在这一边的素数 p_k。等式 s_k = (p_k−1)/4 唯一确定 p_k，因此 Target 直接检验该自然数的素性。",
+      "scope_and_credit": "README 第 5 行的素性陈述和 Target 第 7 行显式展开了孙智伟第一支的分式条件。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一支可旋转以 0 为首项，旋转保留每条有向边。备注第一组已经以 0 为首而以 5 为末，表明首项取 0 时末项并非必为 1。第二支若首项取 0，末首边的素数是 4jₙ²−1 = (2jₙ−1)(2jₙ+1)。因 jₙ ≥ 1，素性迫使 jₙ = 1，与备注针对第二支的端点结论一致。",
+      "clause": "branch-and-endpoint-scope",
+      "conclusion": "Target 的一个排列和加一素性公式完整表达第一支。管理端中英来源均明定第一存在断言。第二支的减一公式和显式端点等式有另一条登记。",
+      "definitions": "第一支令 s_k = i_k²+i_{k+1}，由 (p−1)/4 和 p ≡ 1 (mod 4) 得 p = 4s_k+1。第二支令 t_k = j_k²+j_{k+1}，由 (p+1)/4 和 p ≡ 3 (mod 4) 得 p = 4t_k−1。第二支的闭合约定是 j_{n+1}=j_0。由于 j 是 n+1 ≥ 2 个不同值的排列，t_k ≥ 1，故后一个公式给出正自然数。",
+      "dependencies": "依赖两个分式的整除与同余关系、位置回绕、排列双射和出处中 “Also” 所标示的断言分界。题录把首支登记为本题，第二支为 L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour。",
+      "hypotheses": "第一支的 i₀ 与 iₙ 只受双射和全边素性的约束。第二支的原句从 “Also” 开始，明写 j₀ = 0 和 jₙ = 1，这两个等式只约束 j。猜想 3.14 另有独立的端点条件。",
+      "nonvacuity": "备注的第一组是 (0,1,2,3,4,6,9,7,8,5)，第二组是 (0,3,6,9,2,4,5,8,7,1)。第二组按减一公式得 (11,59,179,331,31,83,131,283,199,3)，逐项试除至平方根验证均为模四余三的素数。两组各有十项，参数均为 n = 9。",
+      "quantifiers": "纸面对任意 n ≥ 1 作两项存在断言。第一项为 ∃ i，对 i 的全部循环边各自取素数。第二项为 ∃ j，对 j 的全部循环边各自取素数。两项允许各用独立的排列，第二项的两个端点等式都在 j 的存在量词内。",
+      "scope_and_credit": "README 第 9 行的定位与第 3 至 7 行的完整 Target 一致。管理端的英文备注定位和 priorCredit 把参数写成 “size nine”，建议分别改成 “Page 14, Remark 3.15, first permutation in the final display for n = 9 (ten entries).” 和 “Sun stated the conjecture in 2013 and gave a ten-entry witness for n = 9 in Remark 3.15.” 中文备注定位已经写明“规模参数为九”。备注引 [10, A227456] 为相关数据。第 18 页文献 [10] 将该 OEIS 条目列在孙智伟名下。两组实例分别核对各自断言在该参数处的素性。https://arxiv.org/pdf/1309.1679v9#page=14 https://arxiv.org/pdf/1309.1679v9#page=18",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "435c9ddc83d9f6304139441089861c7e5bc90079d41d209f00507074d741d767",
+  "repository": "lean4human/L4H-20261215-035621-2933-CircularSquareSuccessorPrimesOneModuloFour",
+  "reviewer_operation": "site-review-bUpf9o8I5J3wJB5is0EaXrlMv-xUgWKrviyqW1wff6o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立阅读固定 PDF 第 1、14、18 页，并渲染第 14 页的猜想及备注明细核看上下标。PDF 为十九页，PDF 页序与印刷第十四页一致。PDF SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定档案 identity.json 的论文摘要相同。paper.txt 的 SHA-256 为 9d21f9eb5a67841b9d157ef5b3dcaea87b34fac9e3a4125d3eb94cefe20a3d9a，第十四页逐字匹配从固定 PDF 重新作的版式提取。PDF 图面确认首支与第二支的平方和括号排版，并确认开头的 “by” 原样印出。https://arxiv.org/pdf/1309.1679v9#page=14\n\n首页确认作者 Zhi-Wei Sun、论文标题、Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155，以及 arXiv:1309.1679v9 的二零二零年三月二日版次。版本化链接指向正确页，登记 DOI 与 arXiv 标识对应。主引文的 original-conjecture 标记及 origin 归属孙智伟，区分猜想年份二零一三与原文所用 arXiv 版次年份二零二零。第二条为普通引文，正确指向同页备注的第一个排列。英文备注定位和 priorCredit 中 “size nine” 容易被读作排列长度。建议明确为参数九、排列含十项，中文已指明是规模参数。备注的 OEIS 数据指向可由第十八页文献 [10] 回查。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=14 https://arxiv.org/pdf/1309.1679v9#page=18\n\n固定审核坐标为永久题号 L4H-20261215-035621-2933-CircularSquareSuccessorPrimesOneModuloFour、内部编号 6b20ba656b60a4682e2f2933、登记修订 1、来源提交 f334ec52b4cdae3eb8814572a691691694fa8343。review-context.json 中状态为 awaiting_review，源文和目标链接均固定到该提交。该坐标与本目录 coordinates.json 字节一致，并与题录固定快照的 after.json 对象一致。题录 results.ndjson 同时确认本题、相邻模四余三题的独立登记以及本题管理修订。固定快照的 README.md、Target.lean、admin-current.json 与本目录文件分别字节一致。\n\nREADME 第 1 行标题去除标题标记后，以及第 5、9、13 行，分别逐字对应管理端内容、英文翻译与预览的标题、陈述、来源和假设。中文标题、题面及假设保留模四余一范围、存在性、平方位置和全部循环边。中英文出处的页码、猜想号、断言序号和作者日期一致。两条引文的预览字段与管理端内容一致。Target.lean 与 admin-current.json 内 leanStatement 解码所得 UTF-8 字节完全一致，含末尾换行。重算 Target SHA-256 为 e4eb4eeb6c99e5c3ed8e891f3c455a36591ca2610086e37f747fa0112db3e2f1，与审核坐标一致。\n\n对任意合格参数，将纸面排列逐项读作有限类型的值，利用其恰枚举所有值一次获得双射。每条纸面边与双射的当前值及循环后继值一一对应。原文每条边的素数由该边的和唯一确定，代入即取得 Lean 的素性条件。反向从双射按位置列出排列，用 Lean 检验的数作为每条边在原文中的素数。全称范围和回绕边在两向转换中保持。逐项审计给出两个素数公式及各自端点条件的作用域，并记录两组原文示例逐边试除的结果。\n\n本次结论基于本地冻结资料的静态来源和题意对应性检查。已受理实例用于证据结构，双语阅读各含三条自然语言文字。逐条锚点是本题 README 与 Target 的连续原文。",
+  "source_digest": "1d19354c826d4ab17ad3339b7264831cc282f7f0aca03c7007aa50f8e85e5cec",
+  "target_id": "proposition"
+}

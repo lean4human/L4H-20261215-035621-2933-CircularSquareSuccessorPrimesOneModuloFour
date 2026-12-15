@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e4eb4eeb6c99e5c3ed8e891f3c455a36591ca2610086e37f747fa0112db3e2f1",
-      "source": {
-        "revision": "f334ec52b4cdae3eb8814572a691691694fa8343",
-        "path": "README.md",
-        "sha256": "1d19354c826d4ab17ad3339b7264831cc282f7f0aca03c7007aa50f8e85e5cec",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Page 14, Conjecture 3.15, first existence assertion, dated 16 September 2013.",
-        "prior_credit": "Sun stated the conjecture in 2013 and gave a witness for size nine in Remark 3.15."
-      },
       "reading": {
         "en": {
           "statement": "Does there always exist a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $\\{0,1,\\ldots,n\\}$ such that $4(i_k^2+i_{k+1})+1$ is prime for every $k=0,\\ldots,n$, where $i_{n+1}=i_0$?",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于模四余一素数的循环排列猜想 3.15",
           "value": "该形式化明确了对每个正整数规模参数，循环排列的每条有向边都必须满足当前项平方与后继项之和的条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "参数零处的蕴含前件为假。参数一是首个有效情形，两个位置各给出一条有向边。末位的后继回到首位。",
+        "correspondence": {
+          "conclusion": "每个合格参数都有一个循环排列。这个排列在每条有向边上都满足第一支的素性要求，包括从末项回到首项的一边。",
+          "correspondence": "README 和管理端英文题面逐字一致，中文题面在定义域、存在量词、全边范围、平方位置和回绕规则上语义一致。冻结命题以正性蕴含、有限双射和对全部位置的素性检验表示同一断言。",
+          "definitions": "循环排列是将从零到给定参数的所有整数各放入一个位置，末项的后继为首项。冻结命题用有限类型两份拷贝之间的双射表示排列，以位置旋转函数表示循环后继。",
+          "hypotheses": "规模参数为任意正整数。位置和数值的范围都从零到该参数，两端均包含。",
+          "reviewer": "site-review-bUpf9o8I5J3wJB5is0EaXrlMv-xUgWKrviyqW1wff6o",
+          "scope": "冻结命题对应第一支模四余一的存在断言。紧随其后的模四余三断言包含另一组排列以及相应的首末值要求。备注中的第一组排列用于说明第一支。https://arxiv.org/pdf/1309.1679v9#page=14",
+          "source_statement": "孙智伟《Some new problems in additive combinatorics》arXiv v9 第十四页猜想三点一五的第一存在断言。原文作者标注二零一三年九月十六日。这一断言要求对每个正整数参数排列从零到该参数的全部整数，使每条循环边由当前项的平方和后继项构成的数对应一个模四余一的素数。https://arxiv.org/pdf/1309.1679v9#page=14"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数正性、素性、有限类型、等价和位置旋转来定义一个闭合命题。",
+        "domains": "参数是正整数。位置和排列值均以从零开始的有限类型表示，平方、加法和素性按自然数解释。",
+        "evidence": {
+          "audit_sha256": "1dbbaffb92d8e4dd2aeb8b7b064dec017ee17cd63c60e6aed26dd2626eef0eaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "435c9ddc83d9f6304139441089861c7e5bc90079d41d209f00507074d741d767"
+        },
+        "nonvacuity": "备注三点一五的第一组示例包含十项，对十条有向边逐项检查均得到模四余一的素数。参数为一时也可直接检查两条边。https://arxiv.org/pdf/1309.1679v9#page=14",
+        "preparer": "site-publication-f334ec52b4cdae3eb8814572a691691694fa8343",
+        "reviewer": "site-review-bUpf9o8I5J3wJB5is0EaXrlMv-xUgWKrviyqW1wff6o",
+        "source_sha256": "1d19354c826d4ab17ad3339b7264831cc282f7f0aca03c7007aa50f8e85e5cec",
+        "target_digest": "e4eb4eeb6c99e5c3ed8e891f3c455a36591ca2610086e37f747fa0112db3e2f1"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page 14, Conjecture 3.15, first existence assertion, dated 16 September 2013.",
+        "path": "README.md",
+        "prior_credit": "Sun stated the conjecture in 2013 and gave a witness for size nine in Remark 3.15.",
+        "revision": "f334ec52b4cdae3eb8814572a691691694fa8343",
+        "sha256": "1d19354c826d4ab17ad3339b7264831cc282f7f0aca03c7007aa50f8e85e5cec"
+      },
+      "state": "ready",
+      "target_digest": "e4eb4eeb6c99e5c3ed8e891f3c455a36591ca2610086e37f747fa0112db3e2f1"
     }
   }
 }
